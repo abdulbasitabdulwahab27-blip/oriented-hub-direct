@@ -27,6 +27,7 @@ export type Database = {
           summary: string | null
           table_name: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_email?: string | null
@@ -61,7 +62,7 @@ export type Database = {
           customer_phone: string
           delivered_at: string | null
           id: string
-          items: Json
+          items: NonNullable<Json>
           notes: string | null
           preparing_at: string | null
           quoted_at: string | null
@@ -70,6 +71,7 @@ export type Database = {
           tracking_code: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_address: string
@@ -77,7 +79,7 @@ export type Database = {
           customer_phone: string
           delivered_at?: string | null
           id?: string
-          items: Json
+          items: NonNullable<Json>
           notes?: string | null
           preparing_at?: string | null
           quoted_at?: string | null
@@ -93,7 +95,7 @@ export type Database = {
           customer_phone?: string
           delivered_at?: string | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           notes?: string | null
           preparing_at?: string | null
           quoted_at?: string | null
@@ -108,31 +110,32 @@ export type Database = {
         Row: {
           captured_by: string | null
           captured_by_email: string | null
-          changes: Json
+          changes: NonNullable<Json>
           created_at: string
           digest: string
           id: string
-          policies: Json
+          policies: NonNullable<Json>
           policy_count: number
         }
+        ComputedFields: never
         Insert: {
           captured_by?: string | null
           captured_by_email?: string | null
-          changes?: Json
+          changes?: NonNullable<Json>
           created_at?: string
           digest: string
           id?: string
-          policies: Json
+          policies: NonNullable<Json>
           policy_count?: number
         }
         Update: {
           captured_by?: string | null
           captured_by_email?: string | null
-          changes?: Json
+          changes?: NonNullable<Json>
           created_at?: string
           digest?: string
           id?: string
-          policies?: Json
+          policies?: NonNullable<Json>
           policy_count?: number
         }
         Relationships: []
@@ -144,6 +147,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           currency?: string
           price?: number
@@ -176,6 +180,7 @@ export type Database = {
           track_stock: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           best_seller?: boolean
           category: string
@@ -218,6 +223,7 @@ export type Database = {
           email: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -244,6 +250,7 @@ export type Database = {
           rating: number
           verified: boolean
         }
+        ComputedFields: never
         Insert: {
           approved?: boolean
           body: string
@@ -278,6 +285,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -308,6 +316,7 @@ export type Database = {
           updated_at: string
           value: number
         }
+        ComputedFields: never
         Insert: {
           acknowledged?: boolean
           build_version?: string | null
@@ -356,6 +365,7 @@ export type Database = {
           rating: string
           value: number
         }
+        ComputedFields: never
         Insert: {
           build_version?: string | null
           created_at?: string
@@ -389,6 +399,7 @@ export type Database = {
           slug: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           currency?: string | null
           price?: number | null
@@ -421,6 +432,7 @@ export type Database = {
           track_stock: boolean | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           best_seller?: boolean | null
           category?: string | null
@@ -459,7 +471,7 @@ export type Database = {
       }
     }
     Functions: {
-      rls_policy_inventory: { Args: never; Returns: Json }
+      rls_policy_inventory: { Args: Record<PropertyKey, never>; Returns: Json }
     }
     Enums: {
       app_role: "admin" | "user"
